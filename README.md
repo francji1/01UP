@@ -21,7 +21,8 @@ Exercises/
 ├── Ex04/  Ex04.pdf                 # Střední hodnota
 ├── Ex05/  Ex05.pdf                 # Náhodná procházka na Z
 │   ├── nahodna_prochazka_FJFI_interaktivni_v2.ipynb
-│   └── 05_cviceni_nahodna_prochazka_reseni.pdf
+│   ├── 05_cviceni_nahodna_prochazka_reseni.pdf
+│   └── 05_cviceni_nahodna_prochazka_reseni.tex   # zdroj řešení (XeLaTeX/tectonic i pdfLaTeX)
 └── Ex06/  Ex06.pdf                 # Nerovnosti, střední hodnoty, grafy
 ```
 
@@ -49,7 +50,7 @@ jupyter notebook Exercises/Ex05/nahodna_prochazka_FJFI_interaktivni_v2.ipynb
 
 ### Ex05: řešení
 
-`05_cviceni_nahodna_prochazka_reseni.pdf` obsahuje řešení úloh 1 až 9. Slouží jako studijní pomůcka; doporučujeme nejdřív úlohy zkusit vyřešit samostatně.
+`05_cviceni_nahodna_prochazka_reseni.pdf` obsahuje řešení úloh 1 až 9. Zdrojový LaTeX je v `05_cviceni_nahodna_prochazka_reseni.tex`. Slouží jako studijní pomůcka; doporučujeme nejdřív úlohy zkusit vyřešit samostatně.
 
 ## Autorství
 

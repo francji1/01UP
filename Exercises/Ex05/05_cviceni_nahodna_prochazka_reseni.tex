@@ -1,0 +1,233 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[czech]{babel}
+\usepackage[a4paper,margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{titlesec}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Úvod do pravděpodobnosti 1}
+\rhead{FJFI ČVUT \;|\; ZS 2026/27}
+\lfoot{\small 5. cvičení -- řešení}
+\rfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.4ex plus .5ex}{0.6ex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6ex}
+
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\zadani}{\textbf{Zadání.}\ }
+\newcommand{\reseni}{\par\textbf{Řešení.}\ }
+\newcommand{\konec}{\hfill$\square$}
+
+\begin{document}
+
+{\LARGE\bfseries Náhodná procházka na $\Z$}\par
+\vspace{2pt}
+5. cvičení -- řešení úloh 1--9
+
+\medskip
+Nechť $X_1,X_2,\ldots$ jsou nezávislé náhodné veličiny s rozdělením
+\[
+X_n=\begin{cases}+1 & \text{s pravděpodobností } 1/2,\\ -1 & \text{s pravděpodobností } 1/2,\end{cases}
+\qquad S_0=0,\qquad S_n=X_1+\cdots+X_n=S_{n-1}+X_n\quad(n\ge1).
+\]
+Zachováváme značení zadání. $\N_0=\{0,1,2,\ldots\}$. Kombinační číslo $\binom nr$ je rovno nule, pokud celé $r$ neleží mezi $0$ a $n$.
+
+\section{1. Střední hodnota a rozptyl}
+\zadani Dokažte, že $\E X_n=0$, $\var X_n=1$, $\E S_n=0$ a $\var S_n=n$.
+\reseni Z definice střední hodnoty (pro $n\ge1$) máme
+\[
+\E X_n=1\cdot\tfrac12+(-1)\cdot\tfrac12=0,\qquad \E X_n^2=1^2\cdot\tfrac12+(-1)^2\cdot\tfrac12=1 .
+\]
+Tedy $\var X_n=\E X_n^2-(\E X_n)^2=1$. Z linearity střední hodnoty plyne $\E S_n=\sum_{i=1}^n\E X_i=0$. Pro $i\ne j$ jsou $X_i$ a $X_j$ nezávislé, a proto
+\[
+\E(X_iX_j)=\E X_i\,\E X_j=0 .
+\]
+Roznásobením druhé mocniny součtu a z linearity dostaneme
+\[
+\var S_n=\E S_n^2-(\E S_n)^2=\sum_{i=1}^n\E X_i^2+2\sum_{1\le i<j\le n}\E(X_iX_j)=n+0=n .
+\]
+Pro $n=0$ jsou obě tvrzení o $S_0$ zřejmá, protože $S_0=0$ je konstanta. Veličina $X_0$ není v zadání definována.\konec
+
+\section{2. Dosažitelné hodnoty $S_n$}
+\zadani Nechť $N_{n,k}$ je počet cest z $S_0=0$ do $S_n=k$. Pro která $k\in\Z$, $n\in\N_0$ je $N_{n,k}\ne0$?
+\reseni Každá z $2^n$ posloupností kroků $(X_1,\ldots,X_n)\in\{-1,+1\}^n$ má díky nezávislosti pravděpodobnost $2^{-n}$. Označme $p$ počet kladných a $m$ počet záporných kroků. Musí platit
+\[
+p+m=n,\quad p-m=k\qquad\iff\qquad p=\frac{n+k}{2},\quad m=\frac{n-k}{2}.
+\]
+Taková cesta existuje právě tehdy, když $p,m$ jsou nezáporná celá čísla. Proto
+\[
+\boxed{\,N_{n,k}\ne0\iff |k|\le n\ \text{a}\ n+k\ \text{je sudé.}\,}
+\]
+Pro $n=0$ je jedinou cestou prázdná posloupnost kroků, takže $N_{0,0}=1$.\konec
+
+\section{3. Počet cest do daného stavu}
+\zadani Pro $N_{n,k}\ne0$ dokažte, že $N_{n,k}=\binom{n}{(n+k)/2}=\binom{n}{(n-k)/2}$.
+\reseni Stačí zvolit $p=(n+k)/2$ pozic kladných kroků z celkem $n$ pozic. Ostatní kroky jsou záporné. Ekvivalentně lze volit $m=(n-k)/2$ záporných kroků. Tedy
+\[
+\boxed{\,N_{n,k}=\binom{n}{(n+k)/2}=\binom{n}{(n-k)/2}.\,}
+\]
+V důsledku toho $\P(S_n=k)=2^{-n}N_{n,k}$ (i pro nedosažitelné $k$, kdy $N_{n,k}=0$).\konec
+
+\section{4. Princip zrcadlení}
+\zadani Nechť $n_0<n_1$, dosažení $S_{n_1}=k_1$ je možné po $S_{n_0}=k_0$ a $k_0,k_1$ mají stejné znaménko. Ukažte vzájemně jednoznačnou korespondenci mezi cestami z $S_{n_0}=k_0$ do $S_{n_1}=k_1$, které protínají osu $S_m=0$, a všemi cestami z $S_{n_0}=-k_0$ do $S_{n_1}=k_1$.
+\reseni Uvažujme nejprve $k_0,k_1>0$. Pro cestu, která protne osu $S_m=0$, označme
+\[
+\tau=\min\{m:\ n_0\le m\le n_1,\ S_m=0\}
+\]
+čas jejího prvního dosažení nuly na daném úseku. Podle nápovědy definujeme zrcadlenou cestu $(\widetilde S_m)_{m=n_0}^{n_1}$ předpisem
+\[
+\widetilde S_m=\begin{cases}-S_m,& n_0\le m\le\tau,\\ S_m,&\tau<m\le n_1.\end{cases}
+\]
+Zrcadlení zachovává kroky velikosti $1$ a v čase $\tau$ se obě části spojí v nule. Nová cesta začíná v $-k_0$ a končí v $k_1$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.42cm,font=\footnotesize]
+  \draw[->] (0,0) -- (14.2,0) node[right] {$m$};
+  \draw[->] (0,-3.6) -- (0,4.8) node[above] {$S_m$};
+  \foreach \y/\l in {2/k_0,-2/-k_0} \draw (0,\y) node[left] {$\l$} -- +(-0.12,0);
+  % původní cesta, kroky +-1
+  \draw[thick] (0,2) -- (1,3) -- (2,2) -- (3,1) -- (4,0) -- (5,1) -- (6,2) -- (7,1)
+               -- (8,2) -- (9,3) -- (10,2) -- (11,3) -- (12,4) -- (13,3);
+  % zrcadlený začátek
+  \draw[thick,dashed] (0,-2) -- (1,-3) -- (2,-2) -- (3,-1) -- (4,0);
+  \foreach \x/\y in {0/2,1/3,2/2,3/1,4/0,5/1,6/2,7/1,8/2,9/3,10/2,11/3,12/4,13/3}
+    \fill (\x,\y) circle (1.3pt);
+  \foreach \x/\y in {0/-2,1/-3,2/-2,3/-1} \fill (\x,\y) circle (1.3pt);
+  \draw[dotted] (4,0) -- (4,4.4);
+  \draw[dotted] (13,0) -- (13,3);
+  \node[below left] at (0,0) {$n_0$};
+  \node[below right] at (4,0) {$\tau$};
+  \node[below] at (13,0) {$n_1$};
+  \node[right] at (13,3) {$k_1$};
+  \node[above] at (9,3) {původní cesta};
+  \node[below right] at (1,-3) {zrcadlený začátek};
+\end{tikzpicture}
+\end{center}
+
+Naopak každá cesta z $-k_0<0$ do $k_1>0$ musí při jednotkových krocích osu $S_m=0$ protnout. Zrcadlení nemění $|S_m|$, a proto nemění ani čas prvního dosažení nuly $\tau$. Zrcadlíme-li tedy cestu z $-k_0$ do $k_1$ až do jejího prvního dosažení nuly, dostaneme právě původní cestu. Zobrazení má inverzi a je bijekcí. Pro $k_0,k_1<0$ je argument totožný.\konec
+
+\section{5. Ballot theorem}
+\zadani Pro $n\ge1$ a $k>0$ dokažte, že počet cest z $S_0=0$ do $S_n=k$, které splňují $S_1>0,\ldots,S_n>0$, je $\frac kn N_{n,k}$.
+\reseni Uvažujme dosažitelné $k>0$ (jinak jsou oba počty nulové). Pro $n=1$ je jedinou možností $k=1$ a tvrzení platí. Dále nechť $n\ge2$. První krok nutně vede do $S_1=1$. Počet všech cest z $S_1=1$ do $S_n=k$ je $N_{n-1,k-1}$, protože zbývá $n-1$ kroků s celkovým posunutím $k-1$.
+
+Od tohoto počtu odečteme cesty, které protnou osu $S_m=0$. Podle úlohy 4 (s $n_0=1$, $k_0=1$, $n_1=n$, $k_1=k$) je jejich počet stejný jako počet všech cest z $S_1=-1$ do $S_n=k$, tj.\ $N_{n-1,k+1}$.
+
+Označme stejně jako v zadání $p=(n+k)/2$ a $m=(n-k)/2$; jde o počty kladných a záporných kroků celé cesty. Máme $p+m=n$ a $p-m=k$. Požadovaný počet je
+\begin{align*}
+N_{n-1,k-1}-N_{n-1,k+1}&=\binom{m+p-1}{p-1}-\binom{m+p-1}{p}
+=\frac{p}{m+p}\binom{m+p}{p}-\frac{m}{m+p}\binom{m+p}{p}\\
+&=\frac{p-m}{p+m}\cdot\frac{(m+p)!}{m!\,p!}=\boxed{\,\frac kn N_{n,k}\,}.
+\end{align*}
+Použité vztahy mezi kombinačními čísly plynou přímo z definice pomocí faktoriálů; platí i pro $m=0$ s uvedenou konvencí nulového kombinačního čísla.
+
+\emph{Pravděpodobnostní interpretace.} Všech $N_{n,k}$ cest z $S_0=0$ do $S_n=k$ je stejně pravděpodobných (každá má pravděpodobnost $2^{-n}$), takže
+\[
+\P(S_1>0,\ldots,S_n>0\mid S_n=k)=\frac{(k/n)N_{n,k}}{N_{n,k}}=\frac kn .
+\]
+Jde o podmíněnou pravděpodobnost; právě tuto podobu využijeme v úloze 6.\konec
+
+\section{6. Jiná verze Ballot theorem: sčítání hlasů}
+\zadani Ve volbách s $n$ hlasy vyhrál jeden kandidát o $k$ hlasů. Hlasy se sčítají v náhodném pořadí. Jaká je pravděpodobnost, že vítěz po celou dobu sčítání vedl?
+\reseni Uvažujeme dva kandidáty a všech $n$ hlasů je pro jednoho z nich. Označme jako $X_i=+1$ hlas pro konečného vítěze a jako $X_i=-1$ hlas pro poraženého při $i$-tém sečteném hlasu. Potom $S_i$ je průběžný rozdíl hlasů a $S_n=k>0$.
+
+Počet hlasů vítěze je $p=(n+k)/2$, počet hlasů poraženého je $m=(n-k)/2$. Při rovnoměrně náhodném pořadí jsou všechny $N_{n,k}$ posloupnosti s těmito počty stejně pravděpodobné (každé odpovídá $p!\,m!$ permutací jednotlivých hlasů). Nezávislost kroků zde nepotřebujeme. Přísné vedení v každém kroku odpovídá podmínce $S_1>0,\ldots,S_n>0$. Z úlohy 5 je počet příznivých posloupností $\frac kn N_{n,k}$. Hledaná pravděpodobnost je tedy
+\[
+\boxed{\,\frac{(k/n)N_{n,k}}{N_{n,k}}=\frac kn .\,}
+\]
+Například při výsledku 55\,\% ku 45\,\% je tato pravděpodobnost 10\,\%. Remíza v kterémkoli průběžném kroku se již nepovažuje za vedení.\konec
+
+\section{7. Rozdělení času prvního návratu do počátku}
+\zadani Dokažte, že pravděpodobnost prvního návratu v čase $2n$, $n\ge1$, je
+\[
+f_{2n}:=\P(S_1\ne0,\ldots,S_{2n-1}\ne0,\ S_{2n}=0)=\frac1{2n-1}\binom{2n}{n}2^{-2n}.
+\]
+\reseni První návrat může nastat pouze v sudém čase (úloha 2). Pro další použití označme $T$ čas prvního návratu do počátku:
+\[
+T=\min\{j\ge1:\ S_j=0\},\qquad T=+\infty\ \text{pokud k návratu nedojde.}
+\]
+Tedy $f_{2n}=\P(T=2n)$. Všechny cesty prvního návratu v čase $2n$ se dělí na dvě disjunktní skupiny: v časech $1,\ldots,2n-1$ jsou buď všechny hodnoty $S_j>0$, nebo všechny $S_j<0$. Přejít z kladných hodnot do záporných bez dosažení nuly není možné.
+
+V kladné skupině nutně $S_{2n-1}=1$ a poslední krok je $X_{2n}=-1$. Podle Ballot theorem pro délku $2n-1$ a koncový stav $1$ je počet takových cest
+\[
+\frac1{2n-1}N_{2n-1,1}=\frac1{2n-1}\binom{2n-1}{n}=\frac1{2(2n-1)}\binom{2n}{n}.
+\]
+Záporná skupina má ze symetrie stejný počet cest. Každá z cest délky $2n$ má pravděpodobnost $2^{-2n}$. Proto
+\[
+\boxed{\,f_{2n}=2\cdot\frac1{2(2n-1)}\binom{2n}{n}2^{-2n}=\frac1{2n-1}\binom{2n}{n}2^{-2n}.\,}
+\]
+\textbf{Kontrola pro malé časy.} Pozor na rozdíl mezi prvním návratem a pouhou přítomností v počátku:
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Čas $2n$ & 2 & 4 & 6 & 8 & 10\\
+\midrule
+$f_{2n}=\P(T=2n)$ & $1/2$ & $1/8$ & $1/16$ & $5/128$ & $7/256$\\
+$\P(S_{2n}=0)$ & $1/2$ & $3/8$ & $5/16$ & $35/128$ & $63/256$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Například v čase $4$ se procházka může nacházet v nule, přestože se tam poprvé vrátila již v čase $2$.\konec
+
+\section{8. Pravděpodobnost návratu do počátku je jedna}
+\zadani Dokažte, že $\sum_{n=1}^\infty f_{2n}=1$, a využijte vztah z návodu.
+\reseni Pro zkrácení zápisu definujme $u_n:=\P(S_{2n}=0)$, tedy pravděpodobnost přítomnosti v počátku v čase $2n$ (nikoli nutně prvního návratu). Z úlohy 3:
+\[
+u_n=\binom{2n}{n}2^{-2n},\qquad u_0=1.
+\]
+Pro $n\ge1$ spočítáme poměr po sobě jdoucích členů:
+\[
+\frac{u_n}{u_{n-1}}=\frac{(2n)!}{n!\,n!}\,\frac{(n-1)!\,(n-1)!}{(2n-2)!}\,\frac14=\frac{2n-1}{2n}.
+\]
+Z úlohy 7 a této rovnosti plyne přesně vztah z návodu:
+\[
+\boxed{\,f_{2n}=\frac{u_n}{2n-1}=u_{n-1}-u_n=\P(S_{2(n-1)}=0)-\P(S_{2n}=0).\,}
+\]
+Pro libovolné celé $N\ge1$ (zde $N$ bez indexů značí počet sčítanců, neplést s $N_{n,k}$) dostáváme teleskopickým součtem
+\[
+\P(T\le2N)=\sum_{n=1}^N f_{2n}=\sum_{n=1}^N(u_{n-1}-u_n)=u_0-u_N=1-u_N .
+\]
+Zbývá ukázat $u_N\to0$. Opakovaným použitím poměru $u_n/u_{n-1}$ získáme
+\[
+u_N=\prod_{n=1}^N\Bigl(1-\frac1{2n}\Bigr)\le\prod_{n=1}^N e^{-1/(2n)}=\exp\Bigl(-\frac12\sum_{n=1}^N\frac1n\Bigr)\longrightarrow0 .
+\]
+Použili jsme nerovnost $1-x\le e^{-x}$ a divergenci harmonické řady. Protože události $\{T\le2N\}$ rostou k události $\{T<\infty\}$, platí
+\[
+\boxed{\,\P(T<\infty)=\lim_{N\to\infty}(1-u_N)=1.\,}\qquad\text{Navíc}\quad \P(T>2N)=u_N .
+\]
+Poslední rovnost bude užitečná při interpretaci doby návratu.\konec
+
+\section{9. Střední doba prvního návratu je nekonečná}
+\zadani Dokažte, že $\sum_{n=1}^\infty 2nf_{2n}=+\infty$.
+\reseni Podle úlohy 8 nabývá $T$ s pravděpodobností jedna hodnot $2,4,\ldots$. Z definice střední hodnoty nezáporné diskrétní náhodné veličiny a úlohy 7 máme
+\[
+\E T=\sum_{n=1}^\infty 2nf_{2n}=\sum_{n=1}^\infty\frac{2n}{2n-1}u_n\ \ge\ \sum_{n=1}^\infty u_n .
+\]
+Prostřední kombinační číslo $\binom{2n}{n}$ je největší ze všech $\binom{2n}{r}$, $r=0,\ldots,2n$ (lze ověřit poměrem sousedních členů $(2n-r)/(r+1)$). Z binomické věty tudíž
+\[
+2^{2n}=\sum_{r=0}^{2n}\binom{2n}{r}\le(2n+1)\binom{2n}{n}\qquad\Longrightarrow\qquad u_n\ge\frac1{2n+1}.
+\]
+Proto $\E T\ge\sum_{n=1}^\infty(2n+1)^{-1}=+\infty$, neboť tato řada diverguje (například $1/(2n+1)\ge1/(3n)$ pro $n\ge1$). Dostáváme závěr obou posledních úloh:
+\[
+\boxed{\,\P(T<\infty)=1,\qquad \E T=+\infty .\,}
+\]
+Téměř jistý návrat neznamená konečnou střední dobu čekání. Velmi dlouhé doby návratu jsou sice vzácné, ale jejich příspěvky do střední hodnoty mají divergentní součet.\konec
+
+\end{document}
